@@ -2,7 +2,16 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Create `.env.local` with:
+
+```bash
+NEXT_PUBLIC_PRIVY_APP_ID=your-privy-app-id
+RELAY_API_KEY=your-relay-api-key
+```
+
+`RELAY_API_KEY` stays on the server. Quotes (`/quote/v3`), permit submission (`/execute/permits/v2`) and status checks (`/intents/status/v3`) go through the `/api/relay` route, which adds the key before forwarding to the Relay API. Without a key, quotes fail with `401 UNAUTHORIZED_QUOTE`.
+
+Then run the development server:
 
 ```bash
 npm run dev
