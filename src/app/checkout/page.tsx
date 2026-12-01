@@ -264,7 +264,7 @@ function CheckoutContent() {
     }
 
     // Capture the requestId before we start (quote may refresh during tx)
-    executedRequestIdRef.current = quote.steps?.[0]?.requestId || null;
+    executedRequestIdRef.current = quote.requestId || null;
 
     // Reset state
     setPaymentStatus("approving");
@@ -674,43 +674,34 @@ function CheckoutContent() {
                                     </span>
                                   </div>
                                   {/* Fees */}
-                                  {quote.fees.gas?.amountUsd && (
+                                  {quote.originGas?.amountUsd && (
                                     <div className="flex justify-between">
                                       <span>Network fee</span>
                                       <span>
-                                        {formatUsd(quote.fees.gas.amountUsd)}
+                                        {formatUsd(quote.originGas.amountUsd)}
                                       </span>
                                     </div>
                                   )}
-                                  {quote.fees.relayer?.amountUsd && (
-                                    <div className="flex justify-between">
-                                      <span>Relayer fee</span>
-                                      <span>
-                                        {formatUsd(
-                                          quote.fees.relayer.amountUsd,
-                                        )}
-                                      </span>
-                                    </div>
-                                  )}
-                                  {quote.fees.relayerGas?.amountUsd && (
-                                    <div className="flex justify-between">
-                                      <span>Relayer gas</span>
-                                      <span>
-                                        {formatUsd(
-                                          quote.fees.relayerGas.amountUsd,
-                                        )}
-                                      </span>
-                                    </div>
-                                  )}
-                                  {quote.fees.relayerService?.amountUsd && (
-                                    <div className="flex justify-between">
-                                      <span>Service fee</span>
-                                      <span>
-                                        {formatUsd(
-                                          quote.fees.relayerService.amountUsd,
-                                        )}
-                                      </span>
-                                    </div>
+                                  {(
+                                    [
+                                      ["Execution fee", quote.fees.execution],
+                                      ["Relay fee", quote.fees.platform],
+                                      ["App fee", quote.fees.app],
+                                    ] as const
+                                  ).map(
+                                    ([label, fee]) =>
+                                      fee?.usd &&
+                                      Number(fee.usd) !== 0 && (
+                                        <div
+                                          key={label}
+                                          className="flex justify-between"
+                                        >
+                                          <span>{label}</span>
+                                          <span>
+                                            {formatUsd(-Number(fee.usd))}
+                                          </span>
+                                        </div>
+                                      ),
                                   )}
                                 </div>
                               </AccordionContent>

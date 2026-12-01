@@ -39,7 +39,7 @@ export function getErrorMessage(error: Error): string {
  * Format a USD amount string to a display value with 2 decimal places
  * Shows "<$0.01" for very small amounts
  */
-export function formatUsd(amount: string | number | undefined): string {
+export function formatUsd(amount: string | number | null | undefined): string {
   if (amount === undefined || amount === null || amount === "") {
     return "$0.00"
   }

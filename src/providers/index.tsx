@@ -9,7 +9,6 @@ import { mainnet, base, optimism, arbitrum, polygon } from "wagmi/chains";
 import type { Chain } from "viem";
 import {
   createClient,
-  MAINNET_RELAY_API,
   type RelayChain,
   type RelayAPIChain,
 } from "@relayprotocol/relay-sdk";
@@ -82,7 +81,7 @@ export function Providers({
 
     // Initialize Relay client singleton
     createClient({
-      baseApiUrl: MAINNET_RELAY_API,
+      baseApiUrl: "/api/relay",
       source: "relay-scan-to-pay-demo",
       chains: configuredChains,
       pollingInterval: 1000,

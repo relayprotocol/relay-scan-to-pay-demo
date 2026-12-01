@@ -32,12 +32,6 @@ export type CurrenciesV2Response =
   paths["/currencies/v2"]["post"]["responses"]["200"]["content"]["application/json"];
 export type Currency = CurrenciesV2Response[number];
 
-export type QuoteRequestBody = NonNullable<
-  paths["/quote"]["post"]["requestBody"]
->["content"]["application/json"];
-export type QuoteResponse =
-  paths["/quote"]["post"]["responses"]["200"]["content"]["application/json"];
-
 // Default fallback chains
 export const fallbackChains = [base, mainnet, optimism, arbitrum, polygon];
 
@@ -113,25 +107,6 @@ export async function fetchCurrencies(
     const error = await response.json().catch(() => ({}));
     throw new Error(
       error.message || `Failed to fetch currencies: ${response.status}`,
-    );
-  }
-
-  return response.json();
-}
-
-export async function fetchQuote(
-  params: QuoteRequestBody,
-): Promise<QuoteResponse> {
-  const response = await fetch(`${MAINNET_RELAY_API}/quote`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-  });
-
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(
-      error.message || `Quote request failed: ${response.status}`,
     );
   }
 
